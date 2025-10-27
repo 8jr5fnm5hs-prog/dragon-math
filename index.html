@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragon Math</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1 id="title">Dragon Math</h1>
+    <div id="hud">
+      <div id="score">Puntos: <span id="points">0</span></div>
+      <div id="streak">Racha: <span id="streakCount">0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="menu" class="screen">
+      <h2>¡Bienvenido al Dragon Math!</h2>
+      <p>Resuelve ecuaciones y derrota a los dragones. Hay niveles normales, y niveles dragón (bonus) que aparecen aleatoriamente.</p>
+      <label>Selecciona dificultad:</label>
+      <select id="difficulty">
+        <option value="1">Fácil</option>
+        <option value="2" selected>Medio</option>
+        <option value="3">Difícil</option>
+      </select>
+      <div class="menu-controls">
+        <button id="startBtn" class="btn">Comenzar</button>
+        <button id="howBtn" class="btn ghost">Cómo jugar</button>
+      </div>
+      <div class="dragon-preview">
+        <svg width="120" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffb259"/><stop offset="1" stop-color="#ff5f2e"/></linearGradient>
+          </defs>
+          <path d="M10 45 C14 38, 28 36, 36 28 C44 20, 52 18, 58 14 L50 8 C44 12, 36 14, 28 18 C18 23, 12 32, 10 45 Z" fill="url(#g1)"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div id="levelBanner" class="banner">Nivel Normal</div>
+      <div id="questionBox">
+        <div id="questionText"></div>
+      </div>
+
+      <div id="powerups" class="powerups"></div>
+
+      <div id="choices" class="choices"></div>
+
+      <div id="feedback" class="feedback"></div>
+
+      <div class="controls">
+        <button id="nextBtn" class="btn hidden">Siguiente</button>
+        <button id="quitBtn" class="btn ghost">Salir</button>
+      </div>
+
+      <div id="effects" aria-hidden="true"></div>
+    </section>
+
+    <section id="end" class="screen hidden">
+      <h2>Fin del juego</h2>
+      <p>Tu puntaje: <span id="finalScore">0</span></p>
+      <p>Mejor racha: <span id="bestStreak">0</span></p>
+      <div class="menu-controls">
+        <button id="retryBtn" class="btn">Jugar otra vez</button>
+        <button id="backMenuBtn" class="btn ghost">Volver al menú</button>
+      </div>
+    </section>
+
+    <section id="how" class="screen hidden">
+      <h2>Cómo jugar</h2>
+      <ul>
+        <li>Resuelve para <strong>x</strong> eligiendo una de las 4 opciones.</li>
+        <li>Cada acierto da puntos; las rachas multiplican tus puntos.</li>
+        <li>De vez en cuando aparece un <em>nivel dragón</em> (bonus). Si lo pasas obtienes muchos puntos.</li>
+        <li>Encuentra power-ups: pista (revela parte de la respuesta) o elimina 2 opciones.</li>
+      </ul>
+      <div class="menu-controls">
+        <button id="howBack" class="btn">Volver</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Dragon Math — práctica de ecuaciones lineales</small>
+  </footer>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
